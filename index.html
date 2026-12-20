@@ -332,7 +332,9 @@
           <label>Project details
             <textarea name="details" rows="5" required placeholder="Wire gauge, lengths, terminals, labels, or electrical specs for magnetics. Mention if you have drawings to send."></textarea>
           </label>
-          <button type="submit" class="btn btn-block">Send Request</button>
+          <!-- Spam trap: hidden from people, bots fill it in -->
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="btn btn-block" id="send-btn">Send Request</button>
           <p class="form-note" id="form-note" role="status"></p>
         </form>
       </div>

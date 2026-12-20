@@ -39,13 +39,18 @@ if ("IntersectionObserver" in window) {
   });
 }
 
-// Quote form: validate, then open the visitor's email app with the details filled in.
-// (A static site has no server; swap this for a form service like Formspree later if you want.)
+// Quote form: validate, then send the request straight from the page through Web3Forms
+// (https://web3forms.com), which emails it to QUOTE_EMAIL. Paste your free access key below.
+// While the key is empty, the form falls back to opening the visitor's email app.
+const WEB3FORMS_KEY = "";
+
 const form = document.getElementById("quote-form");
 const note = document.getElementById("form-note");
+const sendBtn = document.getElementById("send-btn");
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (form.botcheck && form.botcheck.checked) return; // spam bot
   let ok = true;
   form.querySelectorAll("[required]").forEach((field) => {
     const bad =
@@ -75,9 +80,57 @@ form.addEventListener("submit", (e) => {
     d.details,
   ].join("\n");
 
-  window.location.href =
-    `mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if (!WEB3FORMS_KEY) {
+    window.location.href =
+      `mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    note.textContent = "Thanks! Your email app should open with your request ready to send.";
+    note.className = "form-note ok";
+    return;
+  }
 
-  note.textContent = "Thanks! Your email app should open with your request ready to send.";
-  note.className = "form-note ok";
+  sendBtn.disabled = true;
+  sendBtn.textContent = "Sending…";
+  note.textContent = "";
+  note.className = "form-note";
+
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject,
+        from_name: "Tolerix website",
+        replyto: d.email,
+        Name: d.name,
+        Company: d.company || "-",
+        Email: d.email,
+        Phone: d.phone || "-",
+        Service: d.service,
+        Quantity: d.quantity || "-",
+        "Project details": d.details,
+      }),
+    });
+    const result = await res.json().catch(() => ({}));
+    if (!res.ok || !result.success) throw new Error(result.message || "Send failed");
+
+    const success = document.createElement("div");
+    success.className = "form-success";
+    success.setAttribute("role", "status");
+    success.innerHTML =
+      '<div class="tick" aria-hidden="true">✓</div><h3>Request sent</h3><p></p>';
+    success.querySelector("p").textContent =
+      `Thanks, ${d.name}. We've received your request and will reply to ${d.email}, usually within one business day.`;
+    form.replaceChildren(success);
+  } catch (err) {
+    sendBtn.disabled = false;
+    sendBtn.textContent = "Send Request";
+    note.className = "form-note error";
+    note.textContent = "";
+    note.append(
+      "Sorry, your request couldn't be sent. Please try again, or email us at ",
+      Object.assign(document.createElement("a"), { href: `mailto:${QUOTE_EMAIL}`, textContent: QUOTE_EMAIL }),
+      "."
+    );
+  }
 });
