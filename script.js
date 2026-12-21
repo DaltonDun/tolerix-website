@@ -122,6 +122,7 @@ form.addEventListener("submit", async (e) => {
     success.querySelector("p").textContent =
       `Thanks, ${d.name}. We've received your request and will reply to ${d.email}, usually within one business day.`;
     form.replaceChildren(success);
+    form.scrollIntoView({ behavior: "smooth", block: "center" });
   } catch (err) {
     sendBtn.disabled = false;
     sendBtn.textContent = "Send Request";
