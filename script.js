@@ -42,7 +42,7 @@ if ("IntersectionObserver" in window) {
 // Quote form: validate, then send the request straight from the page through Web3Forms
 // (https://web3forms.com), which emails it to QUOTE_EMAIL. Paste your free access key below.
 // While the key is empty, the form falls back to opening the visitor's email app.
-const WEB3FORMS_KEY = "";
+const WEB3FORMS_KEY = "955340a5-e5ef-445a-b44c-8bd34d700921";
 
 const form = document.getElementById("quote-form");
 const note = document.getElementById("form-note");
