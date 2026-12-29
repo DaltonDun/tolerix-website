@@ -34,10 +34,12 @@ ul li{border-top:1px solid var(--line);padding:.6rem 0}
 @keyframes cutl{0%,30%{transform:none}45%,85%{transform:translateX(-7px)}}
 @keyframes cutr{0%,30%{transform:none}45%,85%{transform:translateX(7px)}}
 @keyframes blade{0%,100%{transform:none}30%{transform:translateY(20px)}45%{transform:none}}
-@keyframes slug{0%,25%{transform:none;opacity:1}70%,90%{transform:translateX(30px);opacity:0}}
+@keyframes slug{0%,25%{transform:none;opacity:1}55%{opacity:1}70%,90%{transform:translateX(30px);opacity:0}}
 @keyframes jawt{0%,20%,75%,100%{transform:none}40%,55%{transform:translateY(3px)}}
 @keyframes jawb{0%,20%,75%,100%{transform:none}40%,55%{transform:translateY(-3px)}}
 @keyframes tag{0%,15%{transform:scaleY(0)}40%,90%{transform:none}}
+ol svg .w{stroke:var(--ink);stroke-opacity:.8}.core{animation-name:core}@keyframes core{0%,30%,100%{opacity:0}45%,85%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cutl{transform:translateX(-7px)}.cutr{transform:translateX(7px)}.slug{transform:translateX(22px)}}
 .sheet .z{font-size:9px}.sheet .h{font-weight:700;font-size:14px}.sheet text{font-size:11.5px}.f{fill:var(--accent)}
 .sheet .ann{stroke:var(--ink);stroke-opacity:.8}.sheet .ann .f{fill:var(--ink)}
 .ct{fill:var(--accent);stroke:none;opacity:0}.go .ct{animation:ct 6s var(--t) infinite}@keyframes ct{0%{opacity:0}3%,12%{opacity:.4}20%,100%{opacity:0}}
