@@ -39,6 +39,7 @@ ul li{border-top:1px solid var(--line);padding:.6rem 0}
 @keyframes jawb{0%,20%,75%,100%{transform:none}40%,55%{transform:translateY(-3px)}}
 @keyframes tag{0%,15%{transform:scaleY(0)}40%,90%{transform:none}}
 .sheet .z{font-size:9px}.sheet .h{font-weight:700;font-size:14px}.sheet text{font-size:11.5px}.f{fill:var(--accent)}
+.sheet .ann{stroke:var(--ink);stroke-opacity:.8}.sheet .ann .f{fill:var(--ink)}
 .ct{fill:var(--accent);stroke:none;opacity:0}.go .ct{animation:ct 6s var(--t) infinite}@keyframes ct{0%{opacity:0}3%,12%{opacity:.4}20%,100%{opacity:0}}
 .sheet .pass{fill:var(--accent);font-weight:700;opacity:0}.go .pass{animation:pass 6s 5s infinite}@keyframes pass{0%,58%{opacity:0}62%,92%{opacity:1}100%{opacity:0}}
 .plot .s :is(path,circle){stroke-dasharray:1 2;stroke-dashoffset:1.01;fill-opacity:0}.plot .s text{opacity:0}

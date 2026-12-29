@@ -34,7 +34,7 @@ function draw(){
  if(W>600){
  const t=(x,y,v,a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}">${v}</text>`,m=W*.42;
  o+=t(8,y0-36,'P1')+t(m+155,y0-36,'P2')+t(W*.62-170,c+45,'E1–E3','end')+t(W*.36-138,c-36,'J3','end')+t(ex+50,end+5,'J4')+`<text transform="translate(${L+27} ${a2(.74)+25}) rotate(-90)" text-anchor="middle">SP2</text>`
- +`<path ${A} fill="none" d="M62 ${y0-38}v12M${m} ${y0-38}v22M62 ${y0-32}H${m}M71 ${y0-35}l-9 3 9 3M${m-9} ${y0-35}l9 3-9 3"/>`+t((62+m)/2,y0-37,'250','middle');
+ +`<path stroke="var(--ink)" stroke-opacity=".8" stroke-width="1.5" fill="none" d="M62 ${y0-38}v12M${m} ${y0-38}v22M62 ${y0-32}H${m}M71 ${y0-35}l-9 3 9 3M${m-9} ${y0-35}l9 3-9 3"/>`+t((62+m)/2,y0-37,'250','middle');
  }
  const x0=W*.62-70,run=`M62 ${y0}`,over=`${run}H${R-r}Q${R} ${y0} ${R} ${y0+r}V${c-r}Q${R} ${c} ${R-r} ${c}`;
  const sig=[[d,ex+22,end],
