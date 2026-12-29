@@ -77,3 +77,4 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   requestAnimationFrame(t=>grow(t,now||t));
  })();
 }
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){const c=document.querySelector('svg.crimp');c.setCurrentTime(3.3);c.pauseAnimations();}
