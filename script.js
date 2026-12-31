@@ -77,4 +77,4 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   requestAnimationFrame(t=>grow(t,now||t));
  })();
 }
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){for(const [q,t] of [['svg.crimp',3.3],['svg.solder',2.3]]){const c=document.querySelector(q);c.setCurrentTime(t);c.pauseAnimations();}}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){for(const [q,t] of [['svg.crimp',3.3],['svg.insert',3],['svg.solder',2.3]]){const c=document.querySelector(q);c.setCurrentTime(t);c.pauseAnimations();}}
