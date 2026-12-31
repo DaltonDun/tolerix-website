@@ -33,8 +33,8 @@ function draw(){
  for(const [x,y,a] of [[W*.33,y0,0],[W*.82,y0,0],[R,a1(.2),90],[R,a1(.6),90],[W*.8,c,0],[W*.17,c,0],[L,a2(.24),90],[L,a2(.62),90],[L,a2(.9),90],[W*.3,end,0]])o+=at(x,y,a,tie);
  if(W>600){
  const t=(x,y,v,a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}">${v}</text>`,m=W*.42;
- o+=t(8,y0-36,'P1')+t(m+155,y0-36,'P2')+t(W*.62-170,c+45,'E1–E3','end')+t(W*.36-138,c-36,'J3','end')+t(ex+50,end+5,'J4')+`<text transform="translate(${L+27} ${a2(.74)+25}) rotate(-90)" text-anchor="middle">SP2</text>`
- +`<path stroke="var(--ink)" stroke-opacity=".8" stroke-width="1.5" fill="none" d="M62 ${y0-38}v12M${m} ${y0-38}v22M62 ${y0-32}H${m}M71 ${y0-35}l-9 3 9 3M${m-9} ${y0-35}l9 3-9 3"/>`+t((62+m)/2,y0-37,'250','middle');
+ o+=t(8,y0-36,'P1')+t(m+155,y0-36,'P2')+t(W*.62-170,c+45,'E1–E3','end')+t(W*.36-138,c-36,'J3','end')+t(ex+50,end+5,'J4')
+ +`<path stroke="var(--ink)" stroke-opacity=".8" stroke-width="1.5" fill="none" d="M62 ${y0-38}v12M${m} ${y0-38}v22M62 ${y0-32}H${m}M71 ${y0-35}l-9 3 9 3M${m-9} ${y0-35}l9 3-9 3"/>`+t((62+m)/2,y0-37,'250 [9.84]','middle');
  }
  const x0=W*.62-70,run=`M62 ${y0}`,over=`${run}H${R-r}Q${R} ${y0} ${R} ${y0+r}V${c-r}Q${R} ${c} ${R-r} ${c}`;
  const sig=[[d,ex+22,end],
@@ -67,7 +67,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  }).observe(flow,{childList:true});
  (function grow(now=0,last=now){
   if(line){
-   const r=flow.getBoundingClientRect(),limit=innerHeight*.9-r.top;
+   const r=flow.getBoundingClientRect(),limit=Math.max(innerHeight*.9-r.top,r.top+pts[0]-70<innerHeight?pts[0]+1:0);
    let i=0;while(i<300&&pts[i+1]<=limit)i++;
    const gap=(r.bottom<=innerHeight+100?total:total*i/300)-shown;
    if(gap>0)shown+=Math.min(gap,Math.max(2,Math.min(gap*.03,11))*Math.min(now-last,50)/16.7);
@@ -77,4 +77,4 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   requestAnimationFrame(t=>grow(t,now||t));
  })();
 }
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){const c=document.querySelector('svg.crimp');c.setCurrentTime(3.3);c.pauseAnimations();}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){for(const [q,t] of [['svg.crimp',3.3],['svg.solder',2.3]]){const c=document.querySelector(q);c.setCurrentTime(t);c.pauseAnimations();}}
